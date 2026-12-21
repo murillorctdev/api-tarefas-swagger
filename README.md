@@ -7,6 +7,8 @@
 
 API REST de tarefas em Node.js e Express, documentada com Swagger (OpenAPI 3), com testes automatizados e deploy no Render.
 
+**No ar:** [api-tarefas-swagger.onrender.com/docs](https://api-tarefas-swagger.onrender.com/docs) (plano grátis do Render: a primeira requisição pode levar uns 50 segundos).
+
 ## Sobre o projeto
 
 A API tem um CRUD completo de tarefas: dá para criar, listar (com filtro por status), buscar, atualizar e remover. Toda entrada é validada, e os erros voltam em JSON com o código HTTP certo (400, 404 e 500).
