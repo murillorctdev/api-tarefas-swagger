@@ -22,6 +22,12 @@ test('validação e erros', async () => {
   await request(app).post('/tarefas').send({ titulo: 'x', concluida: 'sim' }).expect(400);
   await request(app).post('/tarefas').set('Content-Type', 'application/json').send('{ruim').expect(400);
   await request(app).get('/tarefas/abc').expect(400);
+  await request(app).post('/tarefas').send({ titulo: 'a' }).expect(201);
+  await request(app).delete('/tarefas/1.00000000000000001').expect(400);
+  await request(app).get('/tarefas/01').expect(400);
+  await request(app).get('/tarefas/1').expect(200);
+  await request(app).post('/tarefas').send({ titulo: '😀'.repeat(200) }).expect(201);
+  await request(app).post('/tarefas').send({ titulo: '😀'.repeat(201) }).expect(400);
   await request(app).get('/tarefas?concluida=talvez').expect(400);
   await request(app).get('/nada').expect(404);
 });

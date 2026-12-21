@@ -5,7 +5,7 @@ const spec = require('./openapi');
 function validar(b) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return 'Corpo JSON obrigatório';
   if (typeof b.titulo !== 'string' || !b.titulo.trim()) return 'titulo é obrigatório';
-  if (b.titulo.length > 200) return 'titulo deve ter até 200 caracteres';
+  if ([...b.titulo].length > 200) return 'titulo deve ter até 200 caracteres';
   if (b.concluida !== undefined && typeof b.concluida !== 'boolean') return 'concluida deve ser booleano';
   return null;
 }
@@ -24,8 +24,8 @@ function criarApp() {
   app.use('/docs', swaggerUi.serve, swaggerUi.setup(spec));
 
   const buscar = (req, res, next) => {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id < 1) return res.status(400).json({ erro: 'id inválido' });
+    const id = /^[1-9]\d*$/.test(req.params.id) ? Number(req.params.id) : NaN;
+    if (!Number.isSafeInteger(id)) return res.status(400).json({ erro: 'id inválido' });
     const t = tarefas.get(id);
     if (!t) return res.status(404).json({ erro: 'Tarefa não encontrada' });
     req.tarefa = t;
