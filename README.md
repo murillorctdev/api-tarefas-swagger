@@ -1,6 +1,26 @@
 # API de Tarefas com Swagger
 
-API REST em Node.js + Express com CRUD de tarefas, validação de entrada, tratamento de erros e documentação OpenAPI 3 interativa (Swagger UI).
+![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-6BA539?logo=openapiinitiative&logoColor=white)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+
+API REST de tarefas em Node.js e Express, documentada com Swagger (OpenAPI 3), com testes automatizados e deploy no Render.
+
+## Sobre o projeto
+
+A API tem um CRUD completo de tarefas: dá para criar, listar (com filtro por status), buscar, atualizar e remover. Toda entrada é validada, e os erros voltam em JSON com o código HTTP certo (400, 404 e 500).
+
+A documentação é interativa e fica em `/docs`, feita com Swagger UI sobre uma especificação OpenAPI 3, que também pode ser baixada em `/openapi.json`. Dá para testar cada rota direto no navegador.
+
+O projeto tem testes automatizados com o test runner nativo do Node e o Supertest, uma rota `/health` para monitoramento e um `render.yaml` que publica a API no Render com um clique.
+
+## Tecnologias
+
+- **Node.js** e **Express**: servidor e rotas
+- **Swagger UI** e **OpenAPI 3**: documentação interativa
+- **node:test** e **Supertest**: testes automatizados
+- **Render**: hospedagem
 
 ## Rodar
 
